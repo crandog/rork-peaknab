@@ -22,6 +22,11 @@ import { useUnits } from '@/contexts/UnitsContext';
 import { useAllMountains } from '@/hooks/useAllMountains';
 import MountainCard from '@/components/MountainCard';
 
+/** Lowercase, trimmed and accent-free, so "huascaran" matches "Huascarán". */
+function normalizeSearch(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
 const categories: Array<{ key: MountainCategory | 'all'; label: string }> = [
   { key: 'all', label: 'All Peaks' },
   { key: '7summits', label: '7 Summits' },
@@ -92,12 +97,11 @@ export default function MountainsScreen() {
     }
 
     if (search.trim()) {
-      const q = search.toLowerCase().trim();
-      filtered = filtered.filter(
-        (m) =>
-          m.name.toLowerCase().includes(q) ||
-          m.country.toLowerCase().includes(q) ||
-          m.range.toLowerCase().includes(q)
+      const q = normalizeSearch(search);
+      filtered = filtered.filter((m) =>
+        [m.name, m.country, m.range, ...(m.alternateNames ?? [])].some((field) =>
+          normalizeSearch(field).includes(q)
+        )
       );
     }
 

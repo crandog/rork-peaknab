@@ -634,13 +634,15 @@ export default function MountainDetailScreen() {
                     <Text style={styles.infoValue}>{categoryLabels[mountain.category]}</Text>
                   </View>
                 </View>
-                <View style={styles.infoRow}>
-                  <View style={styles.infoIcon}><Clock color={Colors.primary} size={18} /></View>
-                  <View style={styles.infoDetail}>
-                    <Text style={styles.infoLabel}>First Ascent</Text>
-                    <Text style={styles.infoValue}>{mountain.firstAscent}</Text>
+                {mountain.firstAscent ? (
+                  <View style={styles.infoRow}>
+                    <View style={styles.infoIcon}><Clock color={Colors.primary} size={18} /></View>
+                    <View style={styles.infoDetail}>
+                      <Text style={styles.infoLabel}>First Ascent</Text>
+                      <Text style={styles.infoValue}>{mountain.firstAscent}</Text>
+                    </View>
                   </View>
-                </View>
+                ) : null}
                 <View style={[styles.infoRow, { borderBottomWidth: 0 }]}>
                   <View style={styles.infoIcon}><TrendingUp color={Colors.primary} size={18} /></View>
                   <View style={styles.infoDetail}>

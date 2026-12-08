@@ -24,7 +24,9 @@ export interface Mountain {
   tags?: MountainCategory[];
   difficulty: string;
   description: string;
-  firstAscent: string;
+  firstAscent?: string; // omitted when not reliably documented
+  /** Other names the peak is known by; matched by search. */
+  alternateNames?: string[];
   iconEmoji: string;
   routes?: string[];
   baseName?: string; // e.g. "Base Camp", "Paradise Trailhead", "Gouter Hut"
@@ -1149,6 +1151,53 @@ export const mountains: Mountain[] = [
         { name: 'Refugio César', elevation_m: 6400 },
       ],
     },
+  },
+  {
+    id: 'siete-hermanos',
+    name: 'Siete Hermanos',
+    alternateNames: ['Siete Hermanas', 'Seven Sisters'],
+    elevation: 4890,
+    elevationFt: 16043,
+    latitude: -27.028,
+    longitude: -69.204,
+    country: 'Chile',
+    range: 'Andes (Puna de Atacama)',
+    category: 'andes',
+    difficulty: 'Moderate',
+    description: 'A volcanic massif of seven cones in Chile\'s Atacama Region. The standard approach starts at Laguna Santa Rosa.',
+    iconEmoji: '🌋',
+    tags: ['volcanic'],
+    routes: ['Standard Route (from Laguna Santa Rosa)'],
+  },
+  {
+    id: 'mulas-muertas',
+    name: 'Mulas Muertas',
+    elevation: 5921,
+    elevationFt: 19426,
+    latitude: -26.949,
+    longitude: -68.508,
+    country: 'Chile',
+    range: 'Andes (Puna de Atacama)',
+    category: 'andes',
+    difficulty: 'Moderate',
+    description: 'A volcano with a crater lake in Chile\'s Atacama Region, near the Argentine border. Often climbed to acclimatize before Ojos del Salado.',
+    iconEmoji: '🌋',
+    tags: ['volcanic'],
+  },
+  {
+    id: 'nevado-san-francisco',
+    name: 'Nevado San Francisco',
+    elevation: 6016,
+    elevationFt: 19738,
+    latitude: -26.919,
+    longitude: -68.263,
+    country: 'Chile / Argentina',
+    range: 'Andes (Puna de Atacama)',
+    category: 'andes',
+    difficulty: 'Moderate',
+    description: 'An extinct stratovolcano on the Chile–Argentina border, just southeast of Paso San Francisco in the Puna de Atacama.',
+    iconEmoji: '🌋',
+    tags: ['volcanic'],
   },
   {
     id: 'huascaran',

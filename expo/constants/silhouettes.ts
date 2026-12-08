@@ -254,6 +254,9 @@ export const mountainSilhouetteMap: Record<string, string> = {
   'mt-blanc-chamomix': 'cerro_torre',
 
   'ojos-del-salado': 'volcano_cone',
+  'siete-hermanos': 'volcano_cone',
+  'mulas-muertas': 'volcano_cone',
+  'nevado-san-francisco': 'volcano_cone',
   'huascaran': 'twin_peaks',
   'chimborazo': 'broad_dome',
   'cotopaxi': 'cotopaxi',
