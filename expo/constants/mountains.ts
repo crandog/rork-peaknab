@@ -1154,8 +1154,8 @@ export const mountains: Mountain[] = [
   },
   {
     id: 'siete-hermanos',
-    name: 'Siete Hermanos',
-    alternateNames: ['Siete Hermanas', 'Seven Sisters'],
+    name: 'Siete Hermanas',
+    alternateNames: ['Siete Hermanos', 'Seven Sisters'],
     elevation: 4890,
     elevationFt: 16043,
     latitude: -27.028,
