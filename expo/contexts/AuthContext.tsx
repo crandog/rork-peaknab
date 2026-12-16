@@ -13,12 +13,30 @@ import {
 } from '@/lib/cloudSync';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as AuthSession from 'expo-auth-session';
-import * as QueryParams from 'expo-auth-session/build/QueryParams';
 import * as Crypto from 'expo-crypto';
 import * as WebBrowser from 'expo-web-browser';
 import type { Session, User } from '@supabase/supabase-js';
 import type { SummitRecord } from '@/contexts/SummitContext';
 import type { Mountain } from '@/constants/mountains';
+
+// SDK 58 no longer exports expo-auth-session/build/QueryParams, so parse
+// the OAuth callback locally (same approach: base URL for exp:// links,
+// then merge query and fragment params).
+function getQueryParams(input: string): { params: Record<string, string>; errorCode: string | null } {
+  const url = new URL(input, 'https://phony.example');
+  const errorCode = url.searchParams.get('errorCode');
+  url.searchParams.delete('errorCode');
+  const params: Record<string, string> = {};
+  url.searchParams.forEach((value, key) => {
+    params[key] = value;
+  });
+  if (url.hash) {
+    new URLSearchParams(url.hash.replace(/^#/, '')).forEach((value, key) => {
+      params[key] = value;
+    });
+  }
+  return { errorCode, params };
+}
 
 const SUMMIT_STORAGE_KEY = 'summit_records';
 const CUSTOM_MOUNTAINS_KEY = 'custom_mountains';
@@ -513,10 +531,9 @@ export const [AuthProvider, useAuth] = createContextHook(() => {
 
       const url = result.url;
 
-      // Native/Expo Go path: parse the callback with expo-auth-session's
-      // QueryParams helper, which handles exp:// URLs reliably on Hermes.
+      // Native/Expo Go path: parse the callback (handles exp:// URLs).
       if (!isWeb) {
-        const { params, errorCode } = QueryParams.getQueryParams(url);
+        const { params, errorCode } = getQueryParams(url);
         console.log('[Auth] Google OAuth parsed params:', JSON.stringify(params), 'errorCode:', errorCode);
 
         if (errorCode) {

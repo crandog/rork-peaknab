@@ -556,8 +556,8 @@ export default function ShareCardScreen() {
   const { getSummitByCreatedAt } = useSummits();
   const { useFeet, isLoaded: unitsLoaded } = useUnits();
   const { storyTipDismissed, dismissStoryTip } = useShareSettings();
-  const cardRef = useRef<View>(null);
-  const scrollRef = useRef<ScrollView>(null);
+  const cardRef = useRef<React.ComponentRef<typeof View>>(null);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   const mountain = useFindMountain(mountainId);
   const record = useMemo(() => {

@@ -52,17 +52,17 @@ export default function SummitReportScreen() {
   const mountain = useFindMountain(mountainId);
   const availableRoutes = useMemo(() => mountain?.routes ?? [], [mountain]);
   const saveScale = useRef(new Animated.Value(1)).current;
-  const scrollRef = useRef<ScrollView>(null);
-  const notesRef = useRef<TextInput>(null);
-  const routeRef = useRef<TextInput>(null);
-  const summitTimeRef = useRef<TextInput>(null);
-  const timeToSummitRef = useRef<TextInput>(null);
-  const roundTripRef = useRef<TextInput>(null);
-  const conditionsRef = useRef<TextInput>(null);
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const notesRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const routeRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const summitTimeRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const timeToSummitRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const roundTripRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const conditionsRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   // Scrolls the focused field above the keyboard so it (and the content
   // directly above it) stays visible while typing.
-  const scrollToInput = useCallback((inputRef: React.RefObject<TextInput | null>) => {
+  const scrollToInput = useCallback((inputRef: React.RefObject<React.ComponentRef<typeof TextInput> | null>) => {
     // findNodeHandle isn't supported on web.
     if (Platform.OS === 'web') return;
     const node = inputRef.current ? findNodeHandle(inputRef.current) : null;

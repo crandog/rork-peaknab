@@ -371,7 +371,7 @@ export default function MountainsScreen() {
                   <X color={Colors.textMuted} size={16} />
                 </TouchableOpacity>
               </View>
-            ) : null
+            ) : undefined
           }
           ListEmptyComponent={
             <View style={styles.emptyState}>

@@ -60,8 +60,8 @@ export default function AuthScreen() {
   const [error, setError] = useState<string>('');
 
   const slideAnim = useRef(new Animated.Value(0)).current;
-  const passwordRef = useRef<TextInput>(null);
-  const confirmRef = useRef<TextInput>(null);
+  const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const confirmRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const isLoading = isSigningIn || isSigningUp || isSigningInWithApple || isSigningInWithGoogle;
   const [isAppleAvailable, setIsAppleAvailable] = useState<boolean>(false);
